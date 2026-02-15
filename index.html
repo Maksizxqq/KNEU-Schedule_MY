@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Розклад Максим EA-101</title>
+    <style>
+        :root {
+            --bg: #0F172A;
+            --card: #1E293B;
+            --up-accent: #38BDF8;
+            --low-accent: #FBBF24;
+            --text: #F8FAFC;
+            --dim: #94A3B8;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px 15px 40px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .app-bar {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            padding: 10px 0;
+            z-index: 100;
+        }
+
+        #week-display {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .toggle-btn {
+            background: var(--text);
+            color: var(--bg);
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .container { width: 100%; max-width: 450px; }
+        .week-container { display: none; }
+        .week-container.active { display: block; animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .day-card {
+            background: var(--card);
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .day-card.today { border: 2px solid var(--up-accent); }
+        .lower-active .day-card.today { border: 2px solid var(--low-accent); }
+
+        .day-name {
+            font-size: 1.1rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lesson {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+        }
+        .lesson:last-child { border: none; }
+
+        .lesson-main { display: flex; align-items: center; gap: 12px; }
+
+        .lesson-num {
+            font-size: 0.8rem;
+            font-weight: 900;
+            background: rgba(255,255,255,0.1);
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center; align-items: center;
+            color: var(--dim);
+        }
+
+        .subject-info { flex-grow: 1; font-weight: 800; font-size: 1rem; }
+        .time { font-size: 0.75rem; color: var(--dim); font-weight: 600; }
+
+        .room-tag {
+            font-size: 0.75rem;
+            font-weight: 900;
+            background: rgba(255,255,255,0.05);
+            padding: 5px 10px;
+            border-radius: 8px;
+            color: var(--up-accent);
+        }
+        .lower-active .room-tag { color: var(--low-accent); }
+
+        .teacher-info {
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.3s ease;
+            opacity: 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--dim);
+            padding-left: 40px;
+        }
+
+        .lesson.active .teacher-info {
+            max-height: 40px;
+            opacity: 1;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body id="body-tag">
+
+<div class="app-bar">
+    <div id="week-display">ВЕРХНІЙ ТИЖДЕНЬ</div>
+    <button class="toggle-btn" onclick="toggleWeek()">ЗМІНИТИ ТИЖДЕНЬ</button>
+</div>
+
+<div class="container">
+    <div id="upper-week" class="week-container active">
+        <div class="day-card" id="day-1-1"><div class="day-name">🗓️ ПОНЕДІЛОК</div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">3</div><div class="subject-info">Політологія <div class="time">11:30-12:45</div></div><span class="room-tag">1-521</span></div><div class="teacher-info">👤 Лисенко Юлія Віталіївна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">4</div><div class="subject-info">Менеджмент <div class="time">13:00-14:15</div></div><span class="room-tag">1-521</span></div><div class="teacher-info">👤 Овсієнко Ольга Вікторівна</div></div>
+        </div>
+
+        <div class="day-card" id="day-1-2"><div class="day-name">🗓️ ВІВТОРОК</div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">1</div><div class="subject-info">Держава і сусп. <div class="time">08:30-09:45</div></div><span class="room-tag">1-408</span></div><div class="teacher-info">👤 Пузько Микола Миколайович</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">2</div><div class="subject-info">Держава і сусп. <div class="time">10:00-11:15</div></div><span class="room-tag">1-408</span></div><div class="teacher-info">👤 Пузько Микола Миколайович</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">3</div><div class="subject-info">Соціологія <div class="time">11:30-12:45</div></div><span class="room-tag">1-521</span></div><div class="teacher-info">👤 Шевель Інна Петрівна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">4</div><div class="subject-info">Іноземна мова <div class="time">13:00-14:15</div></div><span class="room-tag">1-437</span></div><div class="teacher-info">👤 Буртова Олена Євгенівна</div></div>
+        </div>
+
+        <div class="day-card" id="day-1-3"><div class="day-name">🗓️ СЕРЕДА</div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">1</div><div class="subject-info">Статистика <div class="time">08:30-09:45</div></div><span class="room-tag">1-132</span></div><div class="teacher-info">👤 Луняк Ірина Вікторівна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">2</div><div class="subject-info">Статистика <div class="time">10:00-11:15</div></div><span class="room-tag">1-132</span></div><div class="teacher-info">👤 Луняк Ірина Вікторівна</div></div>
+        </div>
+
+        <div class="day-card" id="day-1-4"><div class="day-name">🗓️ ЧЕТВЕР</div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">1</div><div class="subject-info">Публічне право <div class="time">08:30-09:45</div></div><span class="room-tag">1-439</span></div><div class="teacher-info">👤 Шевченко Любов Василівна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">2</div><div class="subject-info">Фізичне вих. <div class="time">10:00-11:15</div></div><span class="room-tag">СК</span></div><div class="teacher-info"></div></div>
+        </div>
+
+        <div class="day-card" id="day-1-5"><div class="day-name">🗓️ П'ЯТНИЦЯ</div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">2</div><div class="subject-info">Економікс <div class="time">10:00-11:15</div></div><span class="room-tag">1-521</span></div><div class="teacher-info">👤 Котенок Дарія Михайлівна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">3</div><div class="subject-info">Економікс <div class="time">11:30-12:45</div></div><span class="room-tag">1-521</span></div><div class="teacher-info">👤 Котенок Дарія Михайлівна</div></div>
+        </div>
+    </div>
+
+    <div id="lower-week" class="week-container">
+        <div class="day-card" id="day-2-1"><div class="day-name">🗓️ ПОНЕДІЛОК</div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">1</div><div class="subject-info">Політологія <div class="time">08:30-09:45</div></div><span class="room-tag">1-521</span></div><div class="teacher-info">👤 Лисенко Юлія Віталіївна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">2</div><div class="subject-info">Політологія <div class="time">10:00-11:15</div></div><span class="room-tag">1-521</span></div><div class="teacher-info">👤 Лисенко Юлія Віталіївна</div></div>
+        </div>
+
+        <div class="day-card" id="day-2-2"><div class="day-name">🗓️ ВІВТОРОК</div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">1</div><div class="subject-info">Статистика <div class="time">08:30-09:45</div></div><span class="room-tag">1-201</span></div><div class="teacher-info">👤 Луняк Ірина Вікторівна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">2</div><div class="subject-info">Соціологія <div class="time">10:00-11:15</div></div><span class="room-tag">1-261</span></div><div class="teacher-info">👤 Шевель Інна Петрівна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">3</div><div class="subject-info">Соціологія <div class="time">11:30-12:45</div></div><span class="room-tag">1-261</span></div><div class="teacher-info">👤 Шевель Інна Петрівна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">4</div><div class="subject-info">Іноземна мова <div class="time">13:00-14:15</div></div><span class="room-tag">1-437</span></div><div class="teacher-info">👤 Буртова Олена Євгенівна</div></div>
+        </div>
+
+        <div class="day-card" id="day-2-3"><div class="day-name">🗓️ СЕРЕДА</div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">1</div><div class="subject-info">Менеджмент <div class="time">08:30-09:45</div></div><span class="room-tag">1-435</span></div><div class="teacher-info">👤 Овсієнко Ольга Вікторівна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">2</div><div class="subject-info">Менеджмент <div class="time">10:00-11:15</div></div><span class="room-tag">1-435</span></div><div class="teacher-info">👤 Овсієнко Ольга Вікторівна</div></div>
+        </div>
+
+        <div class="day-card" id="day-2-4"><div class="day-name">🗓️ ЧЕТВЕР</div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">1</div><div class="subject-info">Економікс <div class="time">08:30-09:45</div></div><span class="room-tag">1-435</span></div><div class="teacher-info">👤 Котенок Дарія Михайлівна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">2</div><div class="subject-info">Фізичне вих. <div class="time">10:00-11:15</div></div><span class="room-tag">СК</span></div><div class="teacher-info"></div></div>
+        </div>
+
+        <div class="day-card" id="day-2-5"><div class="day-name">🗓️ П'ЯТНИЦЯ</div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">1</div><div class="subject-info">Публічне право <div class="time">08:30-09:45</div></div><span class="room-tag">1-521</span></div><div class="teacher-info">👤 Шевченко Любов Василівна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">2</div><div class="subject-info">Публічне право <div class="time">10:00-11:15</div></div><span class="room-tag">1-521</span></div><div class="teacher-info">👤 Шевченко Любов Василівна</div></div>
+            <div class="lesson" onclick="this.classList.toggle('active')"><div class="lesson-main"><div class="lesson-num">3</div><div class="subject-info">Держава і сусп. <div class="time">11:30-12:45</div></div><span class="room-tag">1-521</span></div><div class="teacher-info">👤 Пузько Микола Миколайович</div></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentWeek = 1;
+
+    function toggleWeek() {
+        currentWeek = currentWeek === 1 ? 2 : 1;
+        updateDisplay();
+    }
+
+    function updateDisplay() {
+        const up = document.getElementById('upper-week');
+        const low = document.getElementById('lower-week');
+        const disp = document.getElementById('week-display');
+        const body = document.getElementById('body-tag');
+
+        if (currentWeek === 1) {
+            up.classList.add('active');
+            low.classList.remove('active');
+            body.classList.remove('lower-active');
+            disp.innerText = 'ВЕРХНІЙ ТИЖДЕНЬ';
+            disp.style.color = '#38BDF8';
+        } else {
+            low.classList.add('active');
+            up.classList.remove('active');
+            body.classList.add('lower-active');
+            disp.innerText = 'НИЖНІЙ ТИЖДЕНЬ';
+            disp.style.color = '#FBBF24';
+        }
+        highlightToday();
+    }
+
+    function highlightToday() {
+        const day = new Date().getDay();
+        document.querySelectorAll('.day-card').forEach(c => c.classList.remove('today'));
+        if (day >= 1 && day <= 5) {
+            const card = document.getElementById(`day-${currentWeek}-${day}`);
+            if (card) card.classList.add('today');
+        }
+    }
+
+    window.onload = highlightToday;
+</script>
+</body>
+</html>
